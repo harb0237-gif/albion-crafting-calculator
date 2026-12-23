@@ -55,10 +55,10 @@ label{color:var(--mute);font-size:12px}
 #result b{font-size:24px;display:block}
 small,footer{color:var(--mute)}footer{text-align:center;margin-top:20px;font-size:12px}footer a{color:var(--mute)}
 .wrap{min-width:0}
-@media(max-width:1680px){.side{width:160px}.s300{display:none}.s160{display:flex}}
+.side{width:160px}.s300{display:none}.s160{display:flex}
 @media(max-width:1339.98px){.side{display:none}}
-@media(min-width:769px) and (max-width:830px){body{padding:8px}.wrap{padding-left:8px;padding-right:8px}}
-@media(max-width:768px){.b728{display:none}.b320{display:flex}}
+@media(min-width:768px) and (max-width:830px){body{padding:8px}.wrap{padding-left:8px;padding-right:8px}}
+@media(max-width:767.98px){.b728{display:none}.b320{display:flex}}
 @media(max-width:480px){body{padding:6px}.wrap{padding:10px}}
 </style>
 </head>
@@ -70,9 +70,19 @@ small,footer{color:var(--mute)}footer{text-align:center;margin-top:20px;font-siz
 <!-- PASTE ADSTERRA 300x600 CODE HERE -->
 </template>
 </div>
-<div class="ad s160" data-w="160" data-h="600" data-media="(min-width:1340px) and (max-width:1680px)">
+<div class="ad s160" data-w="160" data-h="600" data-media="(min-width:1340px)">
 <template>
 <!-- PASTE ADSTERRA 160x600 CODE HERE -->
+<script>
+  atOptions = {
+    'key' : '0b38a767d179134f33b1b8643d402f2e',
+    'format' : 'iframe',
+    'height' : 600,
+    'width' : 160,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/0b38a767d179134f33b1b8643d402f2e"></script>
 </template>
 </div>
 </aside>
@@ -107,14 +117,34 @@ small,footer{color:var(--mute)}footer{text-align:center;margin-top:20px;font-siz
 </div>
 </div>
 <div class="banner-ad">
-<div class="ad b728" data-w="728" data-h="90" data-media="(min-width:769px)">
+<div class="ad b728" data-w="728" data-h="90" data-media="(min-width:768px)">
 <template>
 <!-- PASTE ADSTERRA 728x90 CODE HERE -->
+<script>
+  atOptions = {
+    'key' : 'd4f632f97da259185c339f909c1c4c8a',
+    'format' : 'iframe',
+    'height' : 90,
+    'width' : 728,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/d4f632f97da259185c339f909c1c4c8a"></script>
 </template>
 </div>
-<div class="ad b320" data-w="320" data-h="50" data-media="(max-width:768px)">
+<div class="ad b320" data-w="320" data-h="50" data-media="(max-width:767.98px)">
 <template>
 <!-- PASTE ADSTERRA 320x50 CODE HERE -->
+<script>
+  atOptions = {
+    'key' : 'b19e73e042942a19e51582d86ad1ee7b',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/b19e73e042942a19e51582d86ad1ee7b"></script>
 </template>
 </div>
 </div>
@@ -126,9 +156,19 @@ small,footer{color:var(--mute)}footer{text-align:center;margin-top:20px;font-siz
 <!-- PASTE ADSTERRA 300x600 CODE HERE -->
 </template>
 </div>
-<div class="ad s160" data-w="160" data-h="600" data-media="(min-width:1340px) and (max-width:1680px)">
+<div class="ad s160" data-w="160" data-h="600" data-media="(min-width:1340px)">
 <template>
 <!-- PASTE ADSTERRA 160x600 CODE HERE -->
+<script>
+  atOptions = {
+    'key' : '0b38a767d179134f33b1b8643d402f2e',
+    'format' : 'iframe',
+    'height' : 600,
+    'width' : 160,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/0b38a767d179134f33b1b8643d402f2e"></script>
 </template>
 </div>
 </aside>
@@ -212,7 +252,7 @@ const geq=data["Gathering Equipment"];geq.Fisherman=geq.Fisher;delete geq.Fisher
 Object.values(geq).forEach(g=>{const tool=g.items.find(i=>i.id.startsWith("2H_TOOL_"));g.items.push({n:"Avalonian "+tool.n,id:tool.id+"_AVALON",a:true,r:tool.r})});
 // Derived T4.0 values (formula estimates, scaled by tier and enchantment later)
 Object.values(data).forEach(c=>Object.values(c).forEach(g=>g.items.forEach(i=>{const res=i.r.reduce((a,r)=>a+r[1],0);i.baseFame=res*22.5;i.focus100=res*54/16;i.nutrition=res*16*.1125})));
-const st={tier:4,ench:0,bonus:1,focus:0,prem:1,journal:0,buy:1,sell:1};
+const st={daily:0,tier:4,ench:0,bonus:1,focus:0,prem:1,journal:0,buy:1,sell:1};
 const prices={};
 const price=id=>prices[$("server").value+id]||0;
 const fmt=n=>Math.round(n).toLocaleString("en-US");
@@ -231,7 +271,7 @@ function pills(el,key,vals,labels){
   vals.forEach((v,i)=>{const b=document.createElement("button");b.textContent=labels[i];b.className=st[key]===v?"on":"";b.setAttribute("aria-pressed",st[key]===v);
   b.onclick=()=>{st[key]=v;if(key==="tier"||key==="ench")resetFocus=true;draw();if(["tier","ench","buy","sell"].includes(key))scheduleSync()};el.appendChild(b)});
 }
-const settings=[["bonus","In Bonus City?",["✅ Yes (Bonus)","❌ No (Other)"]],["focus","Using Focus?",["No Focus","🔥 With Focus"],[0,1]],["prem","Premium Status (Market Tax)",["👑 Premium (4%)","No Prem (8%)"]],["journal","Use Journals?",["📖 Journals ON","Journals OFF"]],["buy","Buy Method (Materials)",["Buy Order (+2.5%)","Direct / P2P (0% fee)"]],["sell","Sell Method (Output)",["Sell Order (Tax + 2.5%)","Direct / P2P (0% tax/fee)"]]];
+const settings=[["bonus","In Bonus City?",["✅ Yes (Bonus)","❌ No (Other)"]],["daily","Daily Crafting Bonus:",["0% (None)","+10% Daily","+20% Daily"],[0,.1,.2]],["focus","Using Focus?",["No Focus","🔥 With Focus"],[0,1]],["prem","Premium Status (Market Tax)",["👑 Premium (4%)","No Prem (8%)"]],["journal","Use Journals?",["📖 Journals ON","Journals OFF"]],["buy","Buy Method (Materials)",["Buy Order (+2.5%)","Direct / P2P (0% fee)"]],["sell","Sell Method (Output)",["Sell Order (Tax + 2.5%)","Direct / P2P (0% tax/fee)"]]];
 $("settings").innerHTML=settings.map(s=>`<div class="opt"><label>${s[1]}</label><div class="pills" id="s_${s[0]}"></div></div>${s[0]==="journal"?`<div class="opt"><label for="jtier">Journal Tier</label><select id="jtier"><option value="0">Same as Item</option>${[4,5,6,7,8].map(t=>`<option value="${t}">T${t}</option>`).join("")}</select></div>`:""}`).join("");
 
 let resetFocus=true,cur,synced=false;
@@ -269,8 +309,9 @@ function draw(){
 }
 function calc(){
   const{g,mats,out,res,fame,cap,jn,je,jf}=cur,n=Math.max(1,Math.floor(+$("qty").value||1));
-  const best=st.focus?.479:.248,rrr=st.bonus?best:(st.focus?.435:.152);
-  $("banner").textContent=`🔥 Best Bonus City: ${g.city} (+15% ${$("sub").value}) | RRR: ${(best*100).toFixed(1)}% there, your RRR: ${(rrr*100).toFixed(1)}%`;
+  const rrrFor=inCity=>1-1/(1+.18+(inCity?.15:0)+st.daily+(st.focus?.59:0));
+  const best=rrrFor(true),rrr=rrrFor(st.bonus);
+  $("banner").textContent=`🔥 Best Bonus City: ${g.city} (+15% ${$("sub").value}) | RRR: ${(best*100).toFixed(2)}% there, your RRR: ${(rrr*100).toFixed(2)}%`;
   const base=mats.reduce((a,m)=>a+m.q*n*val(m),0),refund=mats.reduce((a,m)=>a+(m.fixed?0:m.q*n*val(m)*rrr),0);
   const books=st.journal?fame*n/cap:0,buyN=Math.ceil(books),sold=Math.floor(books),empty=buyN*val(je),full=sold*val(jf);
   const buyRate=st.buy?.025:0,cost=(base+empty)*(1+buyRate);
@@ -286,7 +327,7 @@ function calc(){
   const card=(id,big,name,sub)=>`<div class="card">${img(id,name)}<b>${big}</b>${name}<small>${sub}</small></div>`;
   const cards=mats.map(m=>card(m.id,fmt(m.q*n)+"x",m.n,"Net consumed: "+fmt(Math.ceil(m.q*n*(m.fixed?1:1-rrr)))));
   if(st.journal)cards.push(card(je.id,buyN+"x",`Buy ${buyN}x Empty ${jn}${buyN===1?"":"s"}`,`Filled: ${books.toFixed(2)}`));
-  $("shop").innerHTML=`<p style="margin-top:10px"><b>Total Materials Needed for ${n} crafts</b></p><small>Large number: initial amount to buy. Net consumed: after ${(rrr*100).toFixed(1)}% return.</small><div class="cards">${cards.join("")}</div>`
+  $("shop").innerHTML=`<p style="margin-top:10px"><b>Total Materials Needed for ${n} crafts</b></p><small>Large number: initial amount to buy. Net consumed: after ${(rrr*100).toFixed(2)}% return.</small><div class="cards">${cards.join("")}</div>`
     +(st.journal?row(["Empty Journals to Buy",`<b>${buyN}</b>`])+row(["Full journals to sell",sold])+(cur.jt>st.tier?"<p style='color:#facc15'>⚠️ A journal above the item tier will not fill. Pick the item tier or lower.</p>":""):"")
     +(st.focus?row([`<b>Total Focus (est.)</b>`,`<b>${focusTotal}</b>`]):"");
 $("lines").innerHTML=[["Total Material + Buy Cost"+(st.journal?" (incl. empty journals)":""),fmt(cost),"red"],["Resource Return Value (RRR Refund)","+"+fmt(refund),"green"],["Total Station Usage Fees","−"+fmt(station),"red"],["Market Tax","−"+fmt(tax),"red"],["Setup Fee","−"+fmt(setup),"red"],...(st.journal?[["Filled Journals Value (before tax)",fmt(full)]]:[]),["Net Sales Revenue (After Tax/Cut)",fmt(sales)]].map(row).join("");
@@ -381,7 +422,7 @@ document.querySelectorAll(".ad").forEach(slot=>{
     if(done||!mq.matches||!code.content.querySelector("script"))return;
     done=true;
     const f=document.createElement("iframe");
-    f.title="Advertisement";f.width=slot.dataset.w;f.height=slot.dataset.h;f.scrolling="no";
+    f.title="Advertisement";f.width=slot.dataset.w;f.height=slot.dataset.h;f.scrolling="no";f.setAttribute("frameborder","0");
     f.srcdoc='<body style="margin:0;background:transparent">'+code.innerHTML+'</body>';
     slot.appendChild(f);
     setTimeout(()=>{if(!f.contentDocument?.querySelector("iframe,img"))f.remove()},8000);
