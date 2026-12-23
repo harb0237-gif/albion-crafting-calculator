@@ -5,9 +5,7 @@ A fast, free web calculator for Albion Online crafters to check profits, Resourc
 
 ## 🎮 Live Demo
 
-**[▶ Open Albion Crafting Calc](https://harb11.github.io/albion-crafting-calc/)**
 
-![Albion Crafting Calc Preview](./screenshot.png)
 
 ## ✨ Key Features
 
