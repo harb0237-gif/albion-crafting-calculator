@@ -4,7 +4,7 @@ A fast, free web calculator for Albion Online crafters to check profits, Resourc
 
 ## 🎮 Live Demo
 
-👉 **[Click Here to Open Albion Crafting Calc](harb0237-gif.github.io/albion-crafting-calculator/)**
+👉 **[Click Here to Open Albion Crafting Calc](https://harb0237-gif.github.io/albion-crafting-calculator/)**
 ## ✨ Key Features
 
 - **Marketplace-style menu and instant search:** Browse Weapons, Armor, Off-Hands, Capes, and Gathering Gear like in the in-game Market, or just type an item name.
