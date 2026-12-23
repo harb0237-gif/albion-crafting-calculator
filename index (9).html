@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Albion Crafting Calc – Profit, RRR and Focus Calculator</title>
+<meta name="description" content="Albion Online crafting profit calculator with live market prices, resource return rate, station fees, market tax and journals.">
+<style>
+:root{color-scheme:dark;--bg:#121316;--box:#1b1c20;--card:#23252a;--line:#2f323a;--gold:#f59e0b;--green:#22c55e;--red:#ef4444;--text:#e8e9ec;--mute:#959aa5}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:14px/1.45 system-ui,"Segoe UI",sans-serif;padding:16px}
+.page{display:flex;justify-content:center;gap:16px}
+.side{flex:none;width:300px;position:sticky;top:20px;align-self:flex-start}
+.ad{display:flex;justify-content:center;margin:0 auto}.ad iframe{border:0;display:block;max-width:100%}
+.s160,.b320{display:none}
+.side:not(:has(iframe)),.banner-ad:not(:has(iframe)){display:none}
+.banner-ad{margin-top:14px}
+.wrap{width:100%;max-width:1150px;background:var(--box);border:1px solid var(--line);border-radius:14px;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+h1{font-size:22px}h2{font-size:13px;color:var(--gold);margin-bottom:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media(max-width:850px){.cols{grid-template-columns:1fr}}
+.cols>div{display:grid;gap:14px;min-width:0}
+section{border:1px solid var(--line);border-radius:10px;padding:14px}
+select,input,button{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:8px 10px}
+select,input{width:100%;min-width:0}header select{width:auto}
+button{cursor:pointer}button.on,.gold{background:var(--gold);border-color:var(--gold);color:var(--bg);font-weight:700}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.stack{display:grid;gap:8px}.pills{display:flex;gap:6px;margin-top:8px}.pills button{flex:1;padding:7px 4px}
+.banner{margin-top:10px;padding:9px;border:1px solid var(--gold);border-radius:7px;color:var(--gold)}
+.recipe{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;width:104px;font-size:12px}
+img{width:56px;height:56px;object-fit:contain}
+.opt{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;align-items:center;margin-top:8px}.opt .pills{margin:0}
+label{color:var(--mute);font-size:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.row span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.price{display:grid;grid-template-columns:40px minmax(0,1fr) 100px 140px;gap:8px;align-items:center;margin-bottom:8px}.price img,.price i{width:40px;height:40px;font-style:normal;display:grid;place-items:center}
+.price select,.price input{padding:6px 4px;font-size:12px}.step{display:flex;gap:2px}.step button{padding:4px 9px}.step input{text-align:right}
+@media(max-width:520px){.price{grid-template-columns:40px 1fr}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:8px 0}
+.card{background:var(--card);border:1px solid var(--gold);border-radius:8px;padding:8px;text-align:center}.card b{display:block;font-size:22px;color:#fff}.card small{display:block}
+.bar{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#catBtn{background:linear-gradient(#e2c08d,#b98d57);color:#2b1d0e;border-color:#8a6437;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pop{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:20;background:var(--card);border:1px solid #b98d57;border-radius:8px;box-shadow:0 12px 28px #000a}
+.pop{display:none}.pop.open{display:block}#menu.open{display:grid}.pop button{display:flex;align-items:center;gap:6px;width:100%;text-align:left;border:0;border-radius:0;padding:7px 8px;font-size:12px}
+.pop button.sel,.pop button:hover{background:var(--gold);color:var(--bg)}.pop img{width:30px;height:30px}
+#menu{grid-template-columns:1fr 1fr 1.6fr}#menu div{max-height:340px;overflow-y:auto;border-right:1px solid var(--line)}
+#found{max-height:340px;overflow-y:auto}
+@media(max-width:600px){.bar,#menu{grid-template-columns:1fr}#menu div{max-height:170px;border-bottom:2px solid #b98d57}}
+#jtier{animation:fade .2s}.opt:has(#jtier){animation:fade .2s}@keyframes fade{from{opacity:0;transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.red{color:var(--red)}.green{color:var(--green)}
+#result{margin-top:12px;border:2px solid;border-radius:10px;padding:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+#result b{font-size:24px;display:block}
+small,footer{color:var(--mute)}footer{text-align:center;margin-top:20px;font-size:12px}footer a{color:var(--mute)}
+.wrap{min-width:0}
+@media(max-width:1680px){.side{width:160px}.s300{display:none}.s160{display:flex}}
+@media(max-width:1339.98px){.side{display:none}}
+@media(min-width:769px) and (max-width:830px){body{padding:8px}.wrap{padding-left:8px;padding-right:8px}}
+@media(max-width:768px){.b728{display:none}.b320{display:flex}}
+@media(max-width:480px){body{padding:6px}.wrap{padding:10px}}
+</style>
+</head>
+<body>
+<div class="page">
+<aside class="side">
+<div class="ad s300" data-w="300" data-h="600" data-media="(min-width:1680.02px)">
+<template>
+<!-- PASTE ADSTERRA 300x600 CODE HERE -->
+</template>
+</div>
+<div class="ad s160" data-w="160" data-h="600" data-media="(min-width:1340px) and (max-width:1680px)">
+<template>
+<!-- PASTE ADSTERRA 160x600 CODE HERE -->
+</template>
+</div>
+</aside>
+<main class="wrap">
+<header><h1>⚔️ Albion Crafting Calc</h1>
+<label>Server: <select id="server"><option value="europe">EU</option><option value="west">Americas</option><option value="east">Asia</option></select></label></header>
+<div class="cols">
+<div>
+<section><h2>1. SELECT ITEM, TIER & ENCHANTMENT</h2>
+<div class="bar"><button id="catBtn" aria-haspopup="true" aria-expanded="false">Category ▼</button>
+<input id="q" type="search" placeholder="🔍 Quick Search..." autocomplete="off" aria-label="Quick search items">
+<div id="menu" class="pop"><div id="m0"></div><div id="m1"></div><div id="m2"></div></div>
+<div id="found" class="pop"></div></div>
+<div hidden><select id="cat"></select><select id="sub"></select><select id="item"></select></div>
+<div class="pills" id="tier"></div><div class="pills" id="ench"></div>
+<div class="banner" id="banner"></div></section>
+<section><h2>2. RECIPE & REQUIRED MATERIALS</h2><div class="recipe" id="recipe"></div></section>
+<section><h2>3. CRAFTING & MARKET SETTINGS</h2><div id="settings"></div></section>
+</div>
+<div>
+<section><h2>4. CRAFT QUANTITY & SHOPPING LIST</h2>
+<div class="two"><label>Craft Quantity<input id="qty" type="number" min="1" value="10"></label>
+<label>Station Usage Fee (Silver / 100 Nutrition)<input id="fee" type="number" min="0" value="500"></label></div>
+<label id="focusWrap">Focus per craft (estimate, replace with your in-game value)<input id="focus" type="number" min="0"></label>
+<div id="shop"></div></section>
+<section><h2>5. UNIT PRICES (MANUAL + AUTO SYNC)</h2>
+<button class="gold" id="sync" style="width:100%">🔄 Sync Live Prices</button>
+<div id="warn" role="alert" style="color:#facc15;font-size:12px;margin:6px 0"></div>
+<div id="prices"></div><small id="status" role="status">Enter prices or sync them.</small></section>
+<section><h2>FINANCIAL BREAKDOWN & PROFIT</h2><div id="lines"></div>
+<div id="result"><div><small id="rlabel"></small><b id="net"></b><span id="meta"></span></div><button class="gold" id="copy">📋 Copy Profit</button></div></section>
+</div>
+</div>
+<div class="banner-ad">
+<div class="ad b728" data-w="728" data-h="90" data-media="(min-width:769px)">
+<template>
+<!-- PASTE ADSTERRA 728x90 CODE HERE -->
+</template>
+</div>
+<div class="ad b320" data-w="320" data-h="50" data-media="(max-width:768px)">
+<template>
+<!-- PASTE ADSTERRA 320x50 CODE HERE -->
+</template>
+</div>
+</div>
+<footer><p>Made by Harb11</p><p>Albion Online crafting profit calculator: RRR, focus, journals and market tax. <a href="https://www.albion-online-data.com" target="_blank" rel="noopener">Price data: Albion Online Data Project</a></p></footer>
+</main>
+<aside class="side">
+<div class="ad s300" data-w="300" data-h="600" data-media="(min-width:1680.02px)">
+<template>
+<!-- PASTE ADSTERRA 300x600 CODE HERE -->
+</template>
+</div>
+<div class="ad s160" data-w="160" data-h="600" data-media="(min-width:1340px) and (max-width:1680px)">
+<template>
+<!-- PASTE ADSTERRA 160x600 CODE HERE -->
+</template>
+</div>
+</aside>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const B="METALBAR",P="PLANKS",L="LEATHER",C="CLOTH";
+const RES={METALBAR:"Metal Bar",PLANKS:"Planks",LEATHER:"Leather",CLOTH:"Cloth"};
+const data={Weapons:{},Armor:{},"Off-Hands":{},"Bags & Capes":{},"Gathering Gear":{}};
+const parse=r=>r.split(",").map(x=>[{B,P,L,C}[x.slice(-1)],parseInt(x)]);
+// item: [name, id, {material:qty}, hasArtifact]
+function add(cat,sub,city,journal,list){data[cat][sub]={city,journal,items:list.split(";").map(s=>{const [n,id,r,a]=s.split("|");return{n,id,a:!!a,r:parse(r)}})}}
+const W="Weapons",A="Armor",O="Off-Hands",X="Bags & Capes",S="WARRIOR",H="HUNTER",M="MAGE",T="TOOLMAKER";
+add(W,"Axes","Martlock",S,"Battleaxe|MAIN_AXE|16B,8P;Greataxe|2H_AXE|20B,12P;Halberd|2H_HALBERD|20P,12B;Carrioncaller|2H_HALBERD_MORGANA|20P,12B|1;Realmbreaker|2H_AXE_AVALON|20B,12P|1");
+add(W,"Bows","Lymhurst",H,"Bow|2H_BOW|32P;Warbow|2H_WARBOW|32P;Longbow|2H_LONGBOW|32P;Wailing Bow|2H_BOW_HELL|32P|1");
+add(W,"Crossbows","Bridgewatch",S,"Crossbow|2H_CROSSBOW|20P,12B;Heavy Crossbow|2H_CROSSBOWLARGE|20P,12B;Light Crossbow|MAIN_1HCROSSBOW|16P,8B");
+add(W,"Daggers","Bridgewatch",H,"Dagger|MAIN_DAGGER|12B,12L;Dagger Pair|2H_DAGGERPAIR|16B,16L;Claws|2H_CLAWPAIR|12B,20L;Bloodletter|MAIN_RAPIER_MORGANA|12B,12L|1");
+add(W,"Hammers","Fort Sterling",S,"Hammer|MAIN_HAMMER|24B;Polehammer|2H_POLEHAMMER|20B,12C;Great Hammer|2H_HAMMER|20B,12C");
+add(W,"War Gloves","Caerleon",S,"Brawler Gloves|2H_KNUCKLES_SET1|12B,20L;Battle Bracers|2H_KNUCKLES_SET2|12B,20L;Spiked Gauntlets|2H_KNUCKLES_SET3|12B,20L");
+add(W,"Maces","Thetford",S,"Mace|MAIN_MACE|16B,8C;Heavy Mace|2H_MACE|20B,12C;Morning Star|2H_FLAIL|20B,12C;Camlann Mace|2H_MACE_MORGANA|20B,12C|1");
+add(W,"Quarterstaffs","Martlock",H,"Quarterstaff|2H_QUARTERSTAFF|12B,20L;Iron-clad Staff|2H_IRONCLADEDSTAFF|12B,20L;Double Bladed Staff|2H_DOUBLEBLADEDSTAFF|12B,20L");
+add(W,"Spears","Fort Sterling",H,"Spear|MAIN_SPEAR|16P,8B;Pike|2H_SPEAR|20P,12B;Glaive|2H_GLAIVE|12P,20B");
+add(W,"Swords","Lymhurst",S,"Broadsword|MAIN_SWORD|16B,8L;Claymore|2H_CLAYMORE|20B,12L;Dual Swords|2H_DUALSWORD|20B,12L;Clarent Blade|MAIN_SCIMITAR_MORGANA|16B,8L|1");
+const staff=(sub,city,j,k,m,n)=>add(W,sub,city,j,`${n[0]}|MAIN_${k}STAFF|16P,8${m};${n[1]}|2H_${k}STAFF|20P,12${m};${n[2]}|2H_${n[3]}|20P,12${m}`);
+staff("Arcane","Lymhurst",M,"ARCANE","B",["Arcane Staff","Great Arcane Staff","Enigmatic Staff","ENIGMATICSTAFF"]);
+staff("Cursed","Bridgewatch",M,"CURSED","B",["Cursed Staff","Great Cursed Staff","Demonic Staff","DEMONICSTAFF"]);
+staff("Fire","Thetford",M,"FIRE","B",["Fire Staff","Great Fire Staff","Infernal Staff","INFERNOSTAFF"]);
+staff("Frost","Martlock",M,"FROST","B",["Frost Staff","Great Frost Staff","Glacial Staff","GLACIALSTAFF"]);
+staff("Holy","Fort Sterling",M,"HOLY","C",["Holy Staff","Great Holy Staff","Divine Staff","DIVINESTAFF"]);
+staff("Nature","Thetford",H,"NATURE","C",["Nature Staff","Great Nature Staff","Wild Staff","WILDSTAFF"]);
+add(W,"Shapeshifter","Caerleon",H,"Prowling Staff|2H_SHAPESHIFTER_SET1|20P,12L;Rootbound Staff|2H_SHAPESHIFTER_SET2|20P,12L;Primal Staff|2H_SHAPESHIFTER_SET3|20P,12L");
+[["Plate",S,"B","PLATE",["Soldier","Knight","Guardian"],["Fort Sterling","Bridgewatch","Martlock"]],["Leather",H,"L","LEATHER",["Mercenary","Hunter","Assassin"],["Lymhurst","Thetford","Lymhurst"]],["Cloth",M,"C","CLOTH",["Scholar","Cleric","Mage"],["Thetford","Fort Sterling","Bridgewatch"]]].forEach(([n,j,m,k,names,cities])=>[["Helmets","HEAD",8,"Helmet"],["Armors","ARMOR",16,"Armor"],["Boots","SHOES",8,"Boots"]].forEach(([s,id,q,w],i)=>add(A,n+" "+s,cities[i],j,names.map((x,v)=>`${x} ${w}|${id}_${k}_SET${v+1}|${q}${m}`).join(";"))));
+add(O,"Shields","Martlock",S,"Shield|OFF_SHIELD|4P,4B");add(O,"Tomes","Martlock",M,"Tome of Spells|OFF_BOOK|4C,4L");add(O,"Torches","Martlock",H,"Torch|OFF_TORCH|4P,4C");
+add(X,"Bags","Brecilien",T,"Bag|BAG|8C,8L");add(X,"Capes","Brecilien",T,"Cape|CAPE|4C,4L");
+
+function arts(sub,one,two,str){const g=data.Weapons[sub];str.split(";").forEach(x=>{const [n,id]=x.split(":");g.items.push({n,id,a:true,r:parse(id.startsWith("MAIN_")?one:two)})})}
+[["Axes","16B,8P","20B,12P","Infernal Scythe:2H_SCYTHE_HELL;Bear Paws:2H_DUALAXE_KEEPER;Crystal Reaper:2H_SCYTHE_CRYSTAL"],
+["Bows","32P","32P","Whispering Bow:2H_LONGBOW_UNDEAD;Bow of Badon:2H_BOW_KEEPER;Mistpiercer:2H_BOW_AVALON;Skystrider Bow:2H_BOW_CRYSTAL"],
+["Crossbows","16P,8B","20P,12B","Weeping Repeater:2H_REPEATINGCROSSBOW_UNDEAD;Boltcasters:2H_DUALCROSSBOW_HELL;Siegebow:2H_CROSSBOWLARGE_MORGANA;Energy Shaper:2H_CROSSBOW_CANNON_AVALON;Arclight Blasters:2H_DUALCROSSBOW_CRYSTAL"],
+["Daggers","12B,12L","16B,16L","Demonfang:MAIN_DAGGER_HELL;Black Hands:2H_IRONGAUNTLETS_HELL;Deathgivers:2H_DUALSICKLE_UNDEAD;Bridled Fury:2H_DAGGER_KATAR_AVALON;Twin Slayers:2H_DAGGERPAIR_CRYSTAL"],
+["Hammers","24B","20B,12C","Tombhammer:2H_HAMMER_UNDEAD;Forge Hammers:2H_DUALHAMMER_HELL;Grovekeeper:2H_RAM_KEEPER;Hand of Justice:2H_HAMMER_AVALON;Truebolt Hammer:2H_HAMMER_CRYSTAL"],
+["War Gloves","12B,20L","12B,20L","Ursine Maulers:2H_KNUCKLES_KEEPER;Hellfire Hands:2H_KNUCKLES_HELL;Ravenstrike Cestus:2H_KNUCKLES_MORGANA;Fists of Avalon:2H_KNUCKLES_AVALON;Forcepulse Bracers:2H_KNUCKLES_CRYSTAL"],
+["Maces","16B,8C","20B,12C","Bedrock Mace:MAIN_ROCKMACE_KEEPER;Incubus Mace:MAIN_MACE_HELL;Oathkeepers:2H_DUALMACE_AVALON;Dreadstorm Monarch:MAIN_MACE_CRYSTAL"],
+["Quarterstaffs","12B,20L","12B,20L","Black Monk Stave:2H_COMBATSTAFF_MORGANA;Soulscythe:2H_TWINSCYTHE_HELL;Staff of Balance:2H_ROCKSTAFF_KEEPER;Grailseeker:2H_QUARTERSTAFF_AVALON;Phantom Twinblade:2H_DOUBLEBLADEDSTAFF_CRYSTAL"],
+["Spears","16P,8B","20P,12B","Heron Spear:MAIN_SPEAR_KEEPER;Spirithunter:2H_HARPOON_HELL;Trinity Spear:2H_TRIDENT_UNDEAD;Daybreaker:MAIN_SPEAR_LANCE_AVALON;Rift Glaive:2H_GLAIVE_CRYSTAL"],
+["Swords","16B,8L","20B,12L","Carving Sword:2H_CLEAVER_HELL;Galatine Pair:2H_DUALSCIMITAR_UNDEAD;Kingmaker:2H_CLAYMORE_AVALON;Infinity Blade:MAIN_SWORD_CRYSTAL"],
+["Arcane","16P,8B","20P,12B","Witchwork Staff:MAIN_ARCANESTAFF_UNDEAD;Occult Staff:2H_ARCANESTAFF_HELL;Malevolent Locus:2H_ENIGMATICORB_MORGANA;Evensong:2H_ARCANE_RINGPAIR_AVALON;Astral Staff:2H_ARCANESTAFF_CRYSTAL"],
+["Cursed","16P,8B","20P,12B","Lifecurse Staff:MAIN_CURSEDSTAFF_UNDEAD;Cursed Skull:2H_SKULLORB_HELL;Damnation Staff:2H_CURSEDSTAFF_MORGANA;Shadowcaller:MAIN_CURSEDSTAFF_AVALON;Rotcaller Staff:MAIN_CURSEDSTAFF_CRYSTAL"],
+["Fire","16P,8B","20P,12B","Wildfire Staff:MAIN_FIRESTAFF_KEEPER;Brimstone Staff:2H_FIRESTAFF_HELL;Blazing Staff:2H_INFERNOSTAFF_MORGANA;Dawnsong:2H_FIRE_RINGPAIR_AVALON;Flamewalker Staff:MAIN_FIRESTAFF_CRYSTAL"],
+["Frost","16P,8B","20P,12B","Hoarfrost Staff:MAIN_FROSTSTAFF_KEEPER;Icicle Staff:2H_ICEGAUNTLETS_HELL;Permafrost Prism:2H_ICECRYSTAL_UNDEAD;Chillhowl:MAIN_FROSTSTAFF_AVALON;Arctic Staff:2H_FROSTSTAFF_CRYSTAL"],
+["Holy","16P,8C","20P,12C","Lifetouch Staff:MAIN_HOLYSTAFF_MORGANA;Fallen Staff:2H_HOLYSTAFF_HELL;Redemption Staff:2H_HOLYSTAFF_UNDEAD;Hallowfall:MAIN_HOLYSTAFF_AVALON;Exalted Staff:2H_HOLYSTAFF_CRYSTAL"],
+["Nature","16P,8C","20P,12C","Druidic Staff:MAIN_NATURESTAFF_KEEPER;Blight Staff:2H_NATURESTAFF_HELL;Rampant Staff:2H_NATURESTAFF_KEEPER;Ironroot Staff:MAIN_NATURESTAFF_AVALON;Forgebark Staff:MAIN_NATURESTAFF_CRYSTAL"],
+["Shapeshifter","20P,12L","20P,12L","Earthrune Staff:2H_SHAPESHIFTER_KEEPER;Hellspawn Staff:2H_SHAPESHIFTER_HELL;Bloodmoon Staff:2H_SHAPESHIFTER_MORGANA;Lightcaller:2H_SHAPESHIFTER_AVALON;Stillgaze Staff:2H_SHAPESHIFTER_CRYSTAL"]].forEach(x=>arts(...x));
+data.Weapons.Spears.items.find(i=>i.id==="2H_GLAIVE_CRYSTAL").r=parse("12P,20B");
+[["Plate","UNDEAD:Graveguard,HELL:Demon,KEEPER:Judicator,AVALON:Knight of Avalon,FEY:Duskweaver"],["Leather","MORGANA:Stalker,HELL:Hellion,UNDEAD:Specter,AVALON:Tenacity,FEY:Mistwalker"],["Cloth","KEEPER:Druid,HELL:Fiend,MORGANA:Cultist,AVALON:Purity,FEY:Feyscale"]].forEach(([k,list])=>[["Helmets","HEAD",8,"Helmet",2],["Armors","ARMOR",16,"Armor",4],["Boots","SHOES",8,"Boots",2]].forEach(([sub,slot,q,w,sig])=>{
+ const g=data.Armor[k+" "+sub],K=k.toUpperCase(),m=k[0]==="P"?"B":k[0];
+ list.split(",").forEach(x=>{const [f,n]=x.split(":");g.items.push({n:`${n} ${w}`,id:`${slot}_${K}_${f}`,a:true,r:parse(q+m)})});
+ [1,2,3].forEach(v=>g.items.push({n:`Royal ${w} (from ${g.items[v-1].n})`,id:`${slot}_${K}_ROYAL`,royal:{base:`${slot}_${K}_SET${v}`,sig},r:parse(q+m)}));
+}));
+function off(sub,str){const g=data["Off-Hands"][sub];str.split(";").forEach(x=>{const [n,id]=x.split(":");g.items.push({n,id:"OFF_"+id,a:true,r:g.items[0].r})})}
+off("Shields","Sarcophagus:TOWERSHIELD_UNDEAD;Caitiff Shield:SHIELD_HELL;Facebreaker:SPIKEDSHIELD_MORGANA;Astral Aegis:SHIELD_AVALON;Unbreakable Ward:SHIELD_CRYSTAL");
+off("Tomes","Eye of Secrets:ORB_MORGANA;Muisak:DEMONSKULL_HELL;Taproot:TOTEM_KEEPER;Celestial Censer:CENSER_AVALON;Timelocked Grimoire:TOME_CRYSTAL");
+off("Torches","Mistcaller:HORN_KEEPER;Leering Cane:JESTERCANE_HELL;Cryptcandle:LAMP_UNDEAD;Sacred Scepter:TALISMAN_AVALON;Blueflame Torch:TORCH_CRYSTAL");
+[["Harvester","FIBER","C"],["Skinner","HIDE","L"],["Miner","ORE","L"],["Quarrier","ROCK","L"],["Lumberjack","WOOD","L"],["Fisherman","FISH","C"]].forEach(([n,k,m])=>add("Gathering Gear",n+" Set","Caerleon",T,`${n} Cap|HEAD_GATHERER_${k}|8${m};${n} Garb|ARMOR_GATHERER_${k}|16${m};${n} Workboots|SHOES_GATHERER_${k}|8${m};${n} Backpack|BACKPACK_GATHERER_${k}|4C,4L`));
+const G="Gathering Gear",pick=(o,list)=>Object.fromEntries(list.map(([n,k])=>[n,o[k]]));
+const armor=slot=>pick(data.Armor,["Cloth","Leather","Plate"].map(k=>[k+" "+(slot==="Boots"?"Shoes":slot==="Armors"?"Armor":"Helmet"),k+" "+slot]));
+const gather={};
+[["Skinner","Skinner","KNIFE","Skinning Knife"],["Miner","Miner","PICK","Pickaxe"],["Lumberjack","Lumberjack","AXE","Lumber Axe"],["Harvester","Harvester","SICKLE","Sickle"],["Quarrier","Quarrier","HAMMER","Stone Hammer"],["Fisher","Fisherman","FISHINGROD","Fishing Rod"]].forEach(([n,old,id,tool])=>{const g=data[G][old+" Set"];g.items.push({n:tool,id:"2H_TOOL_"+id,r:parse("6B,2P")});gather[n]=g});
+const capes=data["Bags & Capes"].Capes;
+const faction={city:"Brecilien",journal:T,items:[["Bridgewatch","STEPPE"],["Fort Sterling","MOUNTAIN"],["Lymhurst","FOREST"],["Martlock","HIGHLAND"],["Thetford","SWAMP"],["Caerleon","CAERLEON"]].map(([n,h])=>{const k=n.replace(" ","").toUpperCase();return{n:n+" Cape",id:"CAPEITEM_FW_"+k,cape:{k,h,n},r:parse("4C,4L")}})};
+const tree={Weapons:pick(data.Weapons,[["Bow","Bows"],["Crossbow","Crossbows"],["Axe","Axes"],["Dagger","Daggers"],["Hammer","Hammers"],["War Gloves","War Gloves"],["Mace","Maces"],["Quarterstaff","Quarterstaffs"],["Spear","Spears"],["Sword","Swords"],...["Arcane","Cursed","Fire","Frost","Holy","Nature","Shapeshifter"].map(x=>[x+" Staff",x])]),
+"Chest Armor":armor("Armors"),"Head Armor":armor("Helmets"),"Foot Armor":armor("Boots"),
+"Off-Hands":pick(data["Off-Hands"],[["Shield","Shields"],["Torch","Torches"],["Tome","Tomes"]]),
+"Capes & Bags":{Bags:data["Bags & Capes"].Bags,"Standard Capes":capes,"Faction Capes":faction},
+"Gathering Equipment":gather};
+Object.keys(data).forEach(k=>delete data[k]);Object.assign(data,tree);
+// Capes: cape + crest + (city heart, or a manually priced extra material)
+[["Brecilien","FW_BRECILIEN"],["Morgana","MORGANA"],["Keeper","KEEPER"],["Heretic","HERETIC"],["Undead","UNDEAD"],["Demon","DEMON"],["Avalonian","AVALON"]].forEach(([n,k])=>data["Capes & Bags"]["Faction Capes"].items.push({n:n+" Cape",id:"CAPEITEM_"+k,cape:{k,n},r:parse("4C,4L")}));
+data["Capes & Bags"].Bags.items.push({n:"Satchel of Insight",id:"BAG_INSIGHT",a:true,r:parse("8C,8L")});
+const geq=data["Gathering Equipment"];geq.Fisherman=geq.Fisher;delete geq.Fisher;
+Object.values(geq).forEach(g=>{const tool=g.items.find(i=>i.id.startsWith("2H_TOOL_"));g.items.push({n:"Avalonian "+tool.n,id:tool.id+"_AVALON",a:true,r:tool.r})});
+// Derived T4.0 values (formula estimates, scaled by tier and enchantment later)
+Object.values(data).forEach(c=>Object.values(c).forEach(g=>g.items.forEach(i=>{const res=i.r.reduce((a,r)=>a+r[1],0);i.baseFame=res*22.5;i.focus100=res*54/16;i.nutrition=res*16*.1125})));
+const st={tier:4,ench:0,bonus:1,focus:0,prem:1,journal:0,buy:1,sell:1};
+const prices={};
+const price=id=>prices[$("server").value+id]||0;
+const fmt=n=>Math.round(n).toLocaleString("en-US");
+const img=(id,alt)=>`<img src="https://render.albiononline.com/v1/item/${id}.png" alt="${alt}" title="${alt}" onerror="iconFallback(this)">`;
+const BLANK="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="6" fill="#2f323a"/><text x="20" y="26" font-size="16" text-anchor="middle" fill="#959aa5">?</text></svg>');
+function iconFallback(el){
+  const base=el.src.split("/item/")[1]?.replace(".png","").replace(/^T\d_/,"").replace(/(_LEVEL\d)?(@|%40)\d$/,"");
+  const t4=`https://render.albiononline.com/v1/item/T4_${base}.png`;
+  if(base&&!el.dataset.tried&&el.src!==t4){el.dataset.tried=1;el.src=t4}else{el.onerror=null;el.src=BLANK}
+}
+const fill=(el,a)=>el.innerHTML=a.map(x=>`<option>${x}</option>`).join("");
+const group=()=>data[$("cat").value][$("sub").value];
+
+function pills(el,key,vals,labels){
+  el.innerHTML="";
+  vals.forEach((v,i)=>{const b=document.createElement("button");b.textContent=labels[i];b.className=st[key]===v?"on":"";b.setAttribute("aria-pressed",st[key]===v);
+  b.onclick=()=>{st[key]=v;if(key==="tier"||key==="ench")resetFocus=true;draw();if(["tier","ench","buy","sell"].includes(key))scheduleSync()};el.appendChild(b)});
+}
+const settings=[["bonus","In Bonus City?",["✅ Yes (Bonus)","❌ No (Other)"]],["focus","Using Focus?",["No Focus","🔥 With Focus"],[0,1]],["prem","Premium Status (Market Tax)",["👑 Premium (4%)","No Prem (8%)"]],["journal","Use Journals?",["📖 Journals ON","Journals OFF"]],["buy","Buy Method (Materials)",["Buy Order (+2.5%)","Direct / P2P (0% fee)"]],["sell","Sell Method (Output)",["Sell Order (Tax + 2.5%)","Direct / P2P (0% tax/fee)"]]];
+$("settings").innerHTML=settings.map(s=>`<div class="opt"><label>${s[1]}</label><div class="pills" id="s_${s[0]}"></div></div>${s[0]==="journal"?`<div class="opt"><label for="jtier">Journal Tier</label><select id="jtier"><option value="0">Same as Item</option>${[4,5,6,7,8].map(t=>`<option value="${t}">T${t}</option>`).join("")}</select></div>`:""}`).join("");
+
+let resetFocus=true,cur,synced=false;
+const CITIES=["Caerleon","Bridgewatch","Fort Sterling","Lymhurst","Martlock","Thetford","Brecilien"];
+const cities={},JN={WARRIOR:"Blacksmith",HUNTER:"Fletcher",MAGE:"Imbuer",TOOLMAKER:"Tinker"};
+const cityOf=k=>cities[k]||"Caerleon";
+const key=r=>`${$("server").value}|${cityOf(r.k)}|${r.id}`;
+const val=r=>prices[key(r)]||0;
+function info(){
+  const g=group(),it=g.items[$("item").selectedIndex],t=st.tier,e=st.ench,sfx=e?"@"+e:"";
+  const res=it.r.reduce((s,r)=>s+r[1],0);
+  const c=it.cape;
+  let mats=c?[{id:`T${t}_CAPE${sfx}`,q:1,n:`T${t}.${e} Cape`,fixed:true},{id:`T${t}_CAPEITEM_${c.h?"FW_":""}${c.k}_BP`,q:1,n:`T${t} ${c.n} Crest`,fixed:true},c.h?{id:`T1_FACTION_${c.h}_TOKEN_1`,q:1,n:`${c.n} Faction Heart`,fixed:true}:{id:`EXTRA_${c.k}`,q:1,n:`${c.n} extra material (enter total cost)`,fixed:true}]:it.royal?[{id:`T${t}_${it.royal.base}${sfx}`,q:1,n:"Base armor piece",fixed:true},{id:`T${t}_QUESTITEM_TOKEN_ROYAL`,q:it.royal.sig,n:`T${t} Royal Sigil`,fixed:true}]
+    :it.r.map(([m,q])=>({id:`T${t}_${m}${e?"_LEVEL"+e:""}${sfx}`,q,n:`T${t}.${e} ${RES[m]}`}));
+  mats=mats.map((m,i)=>({...m,k:"m"+i}));
+  if(it.a)mats.push({id:`T${t}_ARTEFACT_${it.id}`,q:1,n:`T${t} ${it.n} Artifact`,k:"art",fixed:true});
+  // Base fame: 22.5 per resource at T4.0, then tier and enchantment multipliers
+  const tf=[22.5,90,270,645,1395][t-4],ef=((tf-7.5)*2**e+7.5)/tf;
+  const fame=it.baseFame*(tf/22.5)*ef,jt=+$("jtier").value||t,cap=[3600,7200,14400,28800,57600][jt-4];
+  const jn=`T${jt} ${JN[g.journal]} Journal`;
+  return{g,it,mats,res,fame,cap,jn,jt,out:{id:`T${t}_${it.id}${sfx}`,n:`T${t}.${e} ${it.n}`,k:"out"},
+    je:{id:`T${jt}_JOURNAL_${g.journal}_EMPTY`,n:"Empty Journal Price",k:"je"},jf:{id:`T${jt}_JOURNAL_${g.journal}_FULL`,n:"Full Journal Sell Price",k:"jf"}};
+}
+const rowsNow=()=>[...cur.mats,...(st.journal?[cur.je,cur.jf]:[]),cur.out];
+function draw(){
+  pills($("tier"),"tier",[4,5,6,7,8],["T4","T5","T6","T7","T8"]);
+  pills($("ench"),"ench",[0,1,2,3,4],[".0",".1",".2",".3",".4"]);
+  settings.forEach(s=>pills($("s_"+s[0]),s[0],s[3]||[1,0],s[2]));
+  $("jtier").parentNode.style.display=st.journal?"grid":"none";
+  cur=info();$("catBtn").textContent=`Category: ${cur.it.n} ▼`;const{mats,out,res}=cur;
+  if(resetFocus){$("focus").value=Math.round(cur.it.focus100*1.75**(st.tier-4+st.ench));resetFocus=false}
+  $("recipe").innerHTML=mats.map(m=>`<div class="mat">${img(m.id,m.n)}<br><b>${m.q}x</b> ${m.n}</div>`).join("")+`<b>→</b><div class="mat">${img(out.id,out.n)}<br>${out.n}</div>`;
+  $("prices").innerHTML=rowsNow().map(r=>`<div class="price">${img(r.id,r.n)}<span>${r.k==="out"?r.n+" Sell Price":r.n}</span><select data-k="${r.k}" aria-label="City for ${r.n}">${(r.k==="out"?[...CITIES,"Black Market"]:CITIES).map(c=>`<option${c===cityOf(r.k)?" selected":""}>${c}</option>`).join("")}</select><div class="step"><button data-k="${r.k}" data-d="-1" aria-label="Lower ${r.n} by 1%">−</button><input type="number" min="0" data-k="${r.k}" aria-label="${r.n}" placeholder="0" value="${prices[key(r)]??""}"><button data-k="${r.k}" data-d="1" aria-label="Raise ${r.n} by 1%">+</button></div></div>`).join("");
+  calc();
+}
+function calc(){
+  const{g,mats,out,res,fame,cap,jn,je,jf}=cur,n=Math.max(1,Math.floor(+$("qty").value||1));
+  const best=st.focus?.479:.248,rrr=st.bonus?best:(st.focus?.435:.152);
+  $("banner").textContent=`🔥 Best Bonus City: ${g.city} (+15% ${$("sub").value}) | RRR: ${(best*100).toFixed(1)}% there, your RRR: ${(rrr*100).toFixed(1)}%`;
+  const base=mats.reduce((a,m)=>a+m.q*n*val(m),0),refund=mats.reduce((a,m)=>a+(m.fixed?0:m.q*n*val(m)*rrr),0);
+  const books=st.journal?fame*n/cap:0,buyN=Math.ceil(books),sold=Math.floor(books),empty=buyN*val(je),full=sold*val(jf);
+  const buyRate=st.buy?.025:0,cost=(base+empty)*(1+buyRate);
+  const station=cur.it.nutrition*n*2**(st.tier-4+st.ench)*(+$("fee").value||0)/100;
+  const bm=cityOf("out")==="Black Market",taxRate=st.prem?.04:.08,sellFee=st.sell?.025:0;
+  const itemRev=n*val(out),rev=itemRev+full,tax=(st.sell||bm?itemRev*taxRate:0)+(st.sell?full*taxRate:0);
+  // Black Market sales fill its buy orders, so no setup fee there
+  const setup=(bm?0:itemRev*sellFee)+full*sellFee,sales=rev-tax-setup;
+  const net=sales-cost+refund-station,spent=cost-refund+station,margin=spent>0?net/spent*100:0;
+  const focusTotal=fmt(n*(+$("focus").value||0));
+  $("focusWrap").hidden=!st.focus;
+  const row=([a,b,c=""])=>`<div class="row"><span>${a}</span><span class="${c}">${b}</span></div>`;
+  const card=(id,big,name,sub)=>`<div class="card">${img(id,name)}<b>${big}</b>${name}<small>${sub}</small></div>`;
+  const cards=mats.map(m=>card(m.id,fmt(m.q*n)+"x",m.n,"Net consumed: "+fmt(Math.ceil(m.q*n*(m.fixed?1:1-rrr)))));
+  if(st.journal)cards.push(card(je.id,buyN+"x",`Buy ${buyN}x Empty ${jn}${buyN===1?"":"s"}`,`Filled: ${books.toFixed(2)}`));
+  $("shop").innerHTML=`<p style="margin-top:10px"><b>Total Materials Needed for ${n} crafts</b></p><small>Large number: initial amount to buy. Net consumed: after ${(rrr*100).toFixed(1)}% return.</small><div class="cards">${cards.join("")}</div>`
+    +(st.journal?row(["Empty Journals to Buy",`<b>${buyN}</b>`])+row(["Full journals to sell",sold])+(cur.jt>st.tier?"<p style='color:#facc15'>⚠️ A journal above the item tier will not fill. Pick the item tier or lower.</p>":""):"")
+    +(st.focus?row([`<b>Total Focus (est.)</b>`,`<b>${focusTotal}</b>`]):"");
+$("lines").innerHTML=[["Total Material + Buy Cost"+(st.journal?" (incl. empty journals)":""),fmt(cost),"red"],["Resource Return Value (RRR Refund)","+"+fmt(refund),"green"],["Total Station Usage Fees","−"+fmt(station),"red"],["Market Tax","−"+fmt(tax),"red"],["Setup Fee","−"+fmt(setup),"red"],...(st.journal?[["Filled Journals Value (before tax)",fmt(full)]]:[]),["Net Sales Revenue (After Tax/Cut)",fmt(sales)]].map(row).join("");
+  const color=net>=0?"var(--green)":"var(--red)";
+  $("result").style.borderColor=$("net").style.color=color;
+  $("rlabel").textContent="NET PROFIT";$("net").textContent=fmt(net)+" silver";
+  $("meta").textContent=`Margin ${margin.toFixed(1)}% | ${fmt(net/n)} silver/unit`;
+  $("copy").dataset.text=fmt(net);
+  $("warn").innerHTML=synced?rowsNow().filter(r=>!val(r)).map(r=>`⚠️ Missing price for ${r.k==="je"||r.k==="jf"?r.n+" ("+jn+")":r.n} — enter manually or switch city`).join("<br>"):"";
+}
+const auto=new Set();let seq=0;
+const manual=new Set();let timer;
+function scheduleSync(){clearTimeout(timer);seq++;synced=false;calc();timer=setTimeout(syncLivePrices,300)}
+// force (the Sync button) also replaces prices you typed; automatic syncs keep them
+async function syncLivePrices(force){
+  clearTimeout(timer);const mine=++seq;
+  const server=$("server").value,rows=[...cur.mats,cur.je,cur.jf,cur.out].map(r=>({...r,city:cityOf(r.k)}));
+  $("status").textContent="Syncing…";
+  try{
+    const r=await fetch(`https://${server}.albion-online-data.com/api/v2/stats/prices/${rows.map(x=>x.id).join(",")}.json?locations=${[...new Set(rows.map(x=>x.city))].map(encodeURIComponent).join(",")}&qualities=1`);
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    const got=await r.json();
+    if(mine!==seq)return;
+    rows.forEach(x=>{
+      const d=got.find(a=>a.item_id===x.id&&a.city===x.city);
+      // Buying: buy order or instant. Selling: sell order or instant.
+      const buying=!["out","jf"].includes(x.k);
+      const field=x.city==="Black Market"?"buy_price_max":(buying?(st.buy?"buy_price_max":"sell_price_min"):(st.sell?"sell_price_min":"buy_price_max"));
+      const k=`${server}|${x.city}|${x.id}`,v=d?.[field];
+      if(!force&&manual.has(k))return;
+      manual.delete(k);
+      if(v>0){prices[k]=v;auto.add(k)}else if(auto.delete(k))delete prices[k];
+    });
+    synced=true;draw();
+    $("status").textContent="Synced at "+new Date().toLocaleTimeString("en-US")+".";
+  }catch(err){if(mine!==seq)return;$("status").textContent=`Sync failed (${err.message}). Try again or enter prices manually.`}
+  
+}
+function loadItems(){fill($("item"),group().items.map(i=>i.n));resetFocus=true;draw()}
+function loadSubs(){fill($("sub"),Object.keys(data[$("cat").value]));loadItems()}
+$("cat").onchange=loadSubs;$("sub").onchange=loadItems;
+$("item").onchange=()=>{resetFocus=true;draw()};
+$("server").onchange=()=>{draw();scheduleSync()};$("sync").onclick=()=>syncLivePrices(true);
+["qty","fee","focus"].forEach(id=>$(id).oninput=calc);
+$("prices").oninput=e=>{const k=e.target.dataset.k;if(e.target.tagName==="INPUT"){const pk=key(rowsNow().find(r=>r.k===k));prices[pk]=+e.target.value;auto.delete(pk);if(e.target.value==="")manual.delete(pk);else manual.add(pk);calc()}};
+$("prices").onclick=e=>{const b=e.target.closest("button[data-d]");if(!b)return;
+const pk=key(rowsNow().find(r=>r.k===b.dataset.k)),v=prices[pk]||0;prices[pk]=Math.max(0,v+b.dataset.d*Math.max(1,Math.round(v*.01)));auto.delete(pk);manual.add(pk);
+b.parentNode.querySelector("input").value=prices[pk];calc()};
+$("jtier").onchange=()=>{draw();scheduleSync()};
+$("prices").onchange=e=>{if(e.target.tagName==="SELECT"){cities[e.target.dataset.k]=e.target.value;draw()}};
+$("copy").onclick=async()=>{const b=$("copy");try{await navigator.clipboard.writeText(b.dataset.text);b.textContent="✅ Copied"}catch{prompt("Copy this text:",b.dataset.text)}setTimeout(()=>b.textContent="📋 Copy Profit",1500)};
+fill($("cat"),Object.keys(data));loadSubs();
+let mc,ms;
+function choose(c,sub,i){$("cat").value=c;fill($("sub"),Object.keys(data[c]));$("sub").value=sub;fill($("item"),data[c][sub].items.map(x=>x.n));$("item").selectedIndex=i;resetFocus=true;closePops();$("q").value="";draw();scheduleSync()}
+function closePops(){$("menu").classList.remove("open");$("found").classList.remove("open");$("catBtn").setAttribute("aria-expanded","false")}
+const icon=it=>img(`T${st.tier}_${it.id}`,"");
+function column(el,list,active,onPick,hover){
+  el.innerHTML="";
+  list.forEach(([label,html],i)=>{const b=document.createElement("button");b.innerHTML=html;b.className=label===active?"sel":"";b.onclick=()=>onPick(label,i);
+  if(hover)b.onpointerenter=e=>{if(e.pointerType==="mouse"&&label!==active)onPick(label,i)};el.appendChild(b)});
+}
+function menu(){
+  column($("m0"),Object.keys(data).map(k=>[k,k+" ›"]),mc,k=>{mc=k;ms=Object.keys(data[k])[0];menu()},true);
+  column($("m1"),Object.keys(data[mc]).map(k=>[k,k+" ›"]),ms,k=>{ms=k;menu()},true);
+  column($("m2"),data[mc][ms].items.map(it=>[it.n,icon(it)+it.n]),cur.it.n,(_,i)=>choose(mc,ms,i));
+}
+function openMenu(){mc=$("cat").value;ms=$("sub").value;$("found").classList.remove("open");$("menu").classList.add("open");$("catBtn").setAttribute("aria-expanded","true");menu()}
+$("catBtn").onclick=()=>{if($("menu").classList.contains("open"))closePops();else openMenu()};
+let hits=[];
+function search(){
+  const words=$("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+  $("menu").classList.remove("open");$("found").classList.toggle("open",words.length>0);if(!words.length)return;
+  hits=[];
+  Object.entries(data).forEach(([c,subs])=>Object.entries(subs).forEach(([sub,g])=>g.items.forEach((it,i)=>{
+    const tags=it.id.includes("AVALON")?"avalonian":/HELL|UNDEAD|KEEPER|MORGANA|FEY/.test(it.id)?"artifact relic":"";
+    const text=`${it.n} ${sub} ${tags}`.toLowerCase();if(words.every(w=>text.includes(w)))hits.push({c,sub,i,it})})));
+  column($("found"),hits.map((h,k)=>[k,`${icon(h.it)}<span>${h.it.n}<br><small>${h.sub}</small></span>`]),null,(_,k)=>choose(hits[k].c,hits[k].sub,hits[k].i));
+  if(!hits.length)$("found").innerHTML="<p style='padding:10px'>No matching items. Try a shorter name.</p>";
+}
+$("q").oninput=search;$("q").onfocus=search;
+$("q").onkeydown=e=>{if(e.key==="Enter"&&hits.length&&$("q").value)choose(hits[0].c,hits[0].sub,hits[0].i)};
+document.addEventListener("pointerdown",e=>{if(!e.target.closest(".bar"))closePops()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePops()});
+document.addEventListener("DOMContentLoaded",scheduleSync);
+</script>
+<script>
+// Ad loader: runs pasted code only for the slot size that fits this screen, once.
+// A slot with no code, or whose ad never appears (blocked or unfilled), takes no space.
+document.querySelectorAll(".ad").forEach(slot=>{
+  const code=slot.querySelector("template"),mq=matchMedia(slot.dataset.media);let done=false;
+  function load(){
+    if(done||!mq.matches||!code.content.querySelector("script"))return;
+    done=true;
+    const f=document.createElement("iframe");
+    f.title="Advertisement";f.width=slot.dataset.w;f.height=slot.dataset.h;f.scrolling="no";
+    f.srcdoc='<body style="margin:0;background:transparent">'+code.innerHTML+'</body>';
+    slot.appendChild(f);
+    setTimeout(()=>{if(!f.contentDocument?.querySelector("iframe,img"))f.remove()},8000);
+  }
+  mq.addEventListener("change",load);load();
+});
+</script>
+</body>
+</html>
