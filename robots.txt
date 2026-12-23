@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://harb0237-gif.github.io/albion-crafting-calculator/sitemap.xml
