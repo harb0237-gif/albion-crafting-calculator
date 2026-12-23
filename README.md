@@ -1,6 +1,6 @@
 [README.md](https://github.com/user-attachments/files/36742660/README.md)
 # ⚔️ Albion Crafting Calc
-
+👉 **[Click Here to Open Albion Crafting Calc](https://github.io)**
 A fast, free web calculator for Albion Online crafters to check profits, Resource Return Rates (RRR), Focus use and Laborer Journals. It works with the EU, Americas and Asia servers, so you can see whether a craft is worth it before you spend your silver.
 
 ## 🎮 Live Demo
