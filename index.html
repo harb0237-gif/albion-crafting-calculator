@@ -11,11 +11,6 @@
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--text);font:14px/1.45 system-ui,"Segoe UI",sans-serif;padding:16px}
 .page{display:flex;justify-content:center;gap:16px}
-.side{flex:none;width:300px;position:sticky;top:20px;align-self:flex-start}
-.ad{display:flex;justify-content:center;margin:0 auto}.ad iframe{border:0;display:block;max-width:100%}
-.s160,.b320{display:none}
-.side:not(:has(iframe)),.banner-ad:not(:has(iframe)){display:none}
-.banner-ad{margin-top:14px}
 .wrap{width:100%;max-width:1150px;background:var(--box);border:1px solid var(--line);border-radius:14px;padding:18px}
 header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px}
 h1{font-size:22px}h2{font-size:13px;color:var(--gold);margin-bottom:10px}
@@ -56,39 +51,50 @@ label{color:var(--mute);font-size:12px}
 #result b{font-size:24px;display:block}
 small,footer{color:var(--mute)}footer{text-align:center;margin-top:20px;font-size:12px}footer a{color:var(--mute)}
 .wrap{min-width:0}
-.side{width:160px}.s300{display:none}.s160{display:flex}
-@media(max-width:1339.98px){.side{display:none}}
 @media(min-width:768px) and (max-width:830px){body{padding:8px}.wrap{padding-left:8px;padding-right:8px}}
-@media(max-width:767.98px){.b728{display:none}.b320{display:flex}}
 @media(max-width:480px){body{padding:6px}.wrap{padding:10px}}
+  /* Page shell: navbar, ads, calculator */
+  body { display: block; padding: 0; }
+  .topnav { display: flex; justify-content: center; gap: 6px; padding: 10px; background: #1f1f23; border-bottom: 1px solid #2e2e34; }
+  .topnav a { padding: 9px 16px; border-radius: 8px; color: #a1a1aa; text-decoration: none; font-size: 13px; font-weight: bold; text-align: center; border: 1px solid #2e2e34; }
+  .topnav a:hover { color: #f4f4f5; border-color: #f59e0b; }
+  .topnav a[aria-current="page"] { background: #f59e0b; border-color: #f59e0b; color: #141417; }
+  @media (max-width: 480px) { .topnav a { flex: 1; padding: 8px 4px; font-size: 12px; } }
+  .stage { display: flex; justify-content: center; align-items: flex-start; gap: 24px; padding: 12px 15px; }
+  .stage > .wrap { min-width: 0; }
+  .side { display: none; position: sticky; top: 16px; width: 160px; flex: none; }
+  .banners { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 6px 0 24px; }
+  .top-ads { display: flex; justify-content: center; padding-top: 12px; }
+  .ad-slot { display: flex; justify-content: center; max-width: 100%; overflow: hidden; }
+  .ad-slot iframe { border: 0; display: block; }
+  .pc-only { display: none; }
+  @media (min-width: 768px) { .pc-only { display: flex; } .mobile-only { display: none; } }
+  @media (min-width: 1340px) { .side { display: block; } }
+  #adWall { position: fixed; inset: 0; z-index: 999999; background: rgba(10,10,12,0.96); display: none; align-items: center; justify-content: center; padding: 20px; }
+  #adWall.show { display: flex; }
+  #adWall div { background: #1f1f23; border: 1px solid #f59e0b; border-radius: 14px; padding: 26px; max-width: 380px; text-align: center; line-height: 1.6; }
+  .mini-btn { background: transparent; color: var(--mute); padding: 5px 10px; font-size: 11.5px; }
+  .mini-btn:hover { border-color: var(--gold); color: var(--gold); }
+  footer .mini-btn { margin-left: 8px; }
 </style>
 </head>
 <body>
-<div class="page">
-<aside class="side">
-<div class="ad s300" data-w="300" data-h="600" data-media="(min-width:1680.02px)">
-<template>
-<!-- PASTE ADSTERRA 300x600 CODE HERE -->
-</template>
+<div id="app">
+<nav class="topnav" aria-label="Albion tools">
+  <a href="https://harb0237-gif.github.io/albion-calculator/">Bulk Trade Calculator</a>
+  <a href="https://harb0237-gif.github.io/albion-refining/">Refining Calculator</a>
+  <a href="https://harb0237-gif.github.io/albion-crafting-calculator/" aria-current="page">Crafting Calculator</a>
+</nav>
+
+<div class="top-ads">
+  <div class="ad-slot pc-only" data-key="d4f632f97da259185c339f909c1c4c8a" data-w="728" data-h="90" data-media="(min-width: 768px)" style="width:728px;height:90px"></div>
+  <div class="ad-slot mobile-only" data-key="b19e73e042942a19e51582d86ad1ee7b" data-w="320" data-h="50" data-media="(max-width: 767.98px)" style="width:320px;height:50px"></div>
 </div>
-<div class="ad s160" data-w="160" data-h="600" data-media="(min-width:1340px)">
-<template>
-<!-- PASTE ADSTERRA 160x600 CODE HERE -->
-<script>
-  atOptions = {
-    'key' : '0b38a767d179134f33b1b8643d402f2e',
-    'format' : 'iframe',
-    'height' : 600,
-    'width' : 160,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bauval.org/22/0b38a767d179134f33b1b8643d402f2e"></script>
-</template>
-</div>
-</aside>
+<div class="stage">
+<aside class="side"><div class="ad-slot " data-key="0b38a767d179134f33b1b8643d402f2e" data-w="160" data-h="600" data-media="(min-width: 1340px)" style="width:160px;height:600px"></div></aside>
 <main class="wrap">
 <header><h1>⚔️ Albion Crafting Calc</h1>
+<button type="button" class="mini-btn" onclick="resetSettings()">↺ Reset Settings</button>
 <label>Server: <select id="server"><option value="europe">EU</option><option value="west">Americas</option><option value="east">Asia</option></select></label></header>
 <div class="cols">
 <div>
@@ -117,62 +123,22 @@ small,footer{color:var(--mute)}footer{text-align:center;margin-top:20px;font-siz
 <div id="result"><div><small id="rlabel"></small><b id="net"></b><span id="meta"></span></div><button class="gold" id="copy">📋 Copy Profit</button></div></section>
 </div>
 </div>
-<div class="banner-ad">
-<div class="ad b728" data-w="728" data-h="90" data-media="(min-width:768px)">
-<template>
-<!-- PASTE ADSTERRA 728x90 CODE HERE -->
-<script>
-  atOptions = {
-    'key' : 'd4f632f97da259185c339f909c1c4c8a',
-    'format' : 'iframe',
-    'height' : 90,
-    'width' : 728,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bauval.org/22/d4f632f97da259185c339f909c1c4c8a"></script>
-</template>
-</div>
-<div class="ad b320" data-w="320" data-h="50" data-media="(max-width:767.98px)">
-<template>
-<!-- PASTE ADSTERRA 320x50 CODE HERE -->
-<script>
-  atOptions = {
-    'key' : 'b19e73e042942a19e51582d86ad1ee7b',
-    'format' : 'iframe',
-    'height' : 50,
-    'width' : 320,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bauval.org/22/b19e73e042942a19e51582d86ad1ee7b"></script>
-</template>
-</div>
-</div>
-<footer><p>Made by Harb11</p><p>Albion Online crafting profit calculator: RRR, focus, journals and market tax. <a href="https://www.albion-online-data.com" target="_blank" rel="noopener">Price data: Albion Online Data Project</a></p></footer>
+<footer><p>Made by Harb11 <button type="button" class="mini-btn" id="shareBtn" onclick="shareTool()">🔗 Share Tool</button></p><p>Albion Online crafting profit calculator: RRR, focus, journals and market tax. <a href="https://www.albion-online-data.com" target="_blank" rel="noopener">Price data: Albion Online Data Project</a></p></footer>
 </main>
-<aside class="side">
-<div class="ad s300" data-w="300" data-h="600" data-media="(min-width:1680.02px)">
-<template>
-<!-- PASTE ADSTERRA 300x600 CODE HERE -->
-</template>
+<aside class="side"><div class="ad-slot " data-key="7b0d60edc437c007793b96d164c8ea00" data-w="160" data-h="300" data-media="(min-width: 1340px)" style="width:160px;height:300px"></div></aside>
 </div>
-<div class="ad s160" data-w="160" data-h="600" data-media="(min-width:1340px)">
-<template>
-<!-- PASTE ADSTERRA 160x600 CODE HERE -->
-<script>
-  atOptions = {
-    'key' : '0b38a767d179134f33b1b8643d402f2e',
-    'format' : 'iframe',
-    'height' : 600,
-    'width' : 160,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bauval.org/22/0b38a767d179134f33b1b8643d402f2e"></script>
-</template>
+<div class="banners">
+  <div class="ad-slot pc-only" data-key="39c078e2312d364e84224fc845286f9d" data-w="468" data-h="60" data-media="(min-width: 768px)" style="width:468px;height:60px"></div>
+  <div class="ad-slot " data-key="b55bd51f00e52a051276033a131c4af0" data-w="300" data-h="250" data-media="all" style="width:300px;height:250px"></div>
 </div>
-</aside>
+</div>
+
+<div id="adWall" role="alertdialog" aria-modal="true" aria-labelledby="wallTitle">
+  <div>
+    <h2 id="wallTitle">Ad blocker detected</h2>
+    <p>This tool is free and supported by ads. Please disable your ad blocker for this site, then refresh the page.</p>
+    <button class="gold" onclick="location.reload()">Refresh Page</button>
+  </div>
 </div>
 <script>
 const $=id=>document.getElementById(id);
@@ -291,7 +257,7 @@ function info(){
   if(it.a)mats.push({id:`T${t}_ARTEFACT_${it.id}`,q:1,n:`T${t} ${it.n} Artifact`,k:"art",fixed:true});
   // Base fame: 22.5 per resource at T4.0, then tier and enchantment multipliers
   const tf=[22.5,90,270,645,1395][t-4],ef=((tf-7.5)*2**e+7.5)/tf;
-  const fame=it.baseFame*(tf/22.5)*ef,jt=+$("jtier").value||t,cap=[3600,7200,14400,28800,57600][jt-4];
+  const fame=it.baseFame*(tf/22.5)*ef,jt=+$("jtier").value||t,cap=[3600,7200,14400,28380,58590][jt-4];
   const jn=`T${jt} ${JN[g.journal]} Journal`;
   return{g,it,mats,res,fame,cap,jn,jt,out:{id:`T${t}_${it.id}${sfx}`,n:`T${t}.${e} ${it.n}`,k:"out"},
     je:{id:`T${jt}_JOURNAL_${g.journal}_EMPTY`,n:"Empty Journal Price",k:"je"},jf:{id:`T${jt}_JOURNAL_${g.journal}_FULL`,n:"Full Journal Sell Price",k:"jf"}};
@@ -314,7 +280,7 @@ function calc(){
   const best=rrrFor(true),rrr=rrrFor(st.bonus);
   $("banner").textContent=`🔥 Best Bonus City: ${g.city} (+15% ${$("sub").value}) | RRR: ${(best*100).toFixed(2)}% there, your RRR: ${(rrr*100).toFixed(2)}%`;
   const base=mats.reduce((a,m)=>a+m.q*n*val(m),0),refund=mats.reduce((a,m)=>a+(m.fixed?0:m.q*n*val(m)*rrr),0);
-  const books=st.journal?fame*n/cap:0,buyN=Math.ceil(books),sold=Math.floor(books),empty=buyN*val(je),full=sold*val(jf);
+  const books=st.journal&&cur.jt===st.tier?fame*n/cap:0,buyN=Math.ceil(books),sold=Math.floor(books),empty=buyN*val(je),full=sold*val(jf);
   const buyRate=st.buy?.025:0,cost=(base+empty)*(1+buyRate);
   const station=cur.it.nutrition*n*2**(st.tier-4+st.ench)*(+$("fee").value||0)/100;
   const bm=cityOf("out")==="Black Market",taxRate=st.prem?.04:.08,sellFee=st.sell?.025:0;
@@ -329,7 +295,7 @@ function calc(){
   const cards=mats.map(m=>card(m.id,fmt(m.q*n)+"x",m.n,"Net consumed: "+fmt(Math.ceil(m.q*n*(m.fixed?1:1-rrr)))));
   if(st.journal)cards.push(card(je.id,buyN+"x",`Buy ${buyN}x Empty ${jn}${buyN===1?"":"s"}`,`Filled: ${books.toFixed(2)}`));
   $("shop").innerHTML=`<p style="margin-top:10px"><b>Total Materials Needed for ${n} crafts</b></p><small>Large number: initial amount to buy. Net consumed: after ${(rrr*100).toFixed(2)}% return.</small><div class="cards">${cards.join("")}</div>`
-    +(st.journal?row(["Empty Journals to Buy",`<b>${buyN}</b>`])+row(["Full journals to sell",sold])+(cur.jt>st.tier?"<p style='color:#facc15'>⚠️ A journal above the item tier will not fill. Pick the item tier or lower.</p>":""):"")
+    +(st.journal?row(["Empty Journals to Buy",`<b>${buyN}</b>`])+row(["Full journals to sell",sold])+(cur.jt!==st.tier?"<p style='color:#facc15'>⚠️ Crafting journals fill only from items of their own tier. Pick “Same as Item”.</p>":""):"")
     +(st.focus?row([`<b>Total Focus (est.)</b>`,`<b>${focusTotal}</b>`]):"");
 $("lines").innerHTML=[["Total Material + Buy Cost"+(st.journal?" (incl. empty journals)":""),fmt(cost),"red"],["Resource Return Value (RRR Refund)","+"+fmt(refund),"green"],["Total Station Usage Fees","−"+fmt(station),"red"],["Market Tax","−"+fmt(tax),"red"],["Setup Fee","−"+fmt(setup),"red"],...(st.journal?[["Filled Journals Value (before tax)",fmt(full)]]:[]),["Net Sales Revenue (After Tax/Cut)",fmt(sales)]].map(row).join("");
   const color=net>=0?"var(--green)":"var(--red)";
@@ -415,21 +381,96 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closePops()});
 document.addEventListener("DOMContentLoaded",scheduleSync);
 </script>
 <script>
-// Ad loader: runs pasted code only for the slot size that fits this screen, once.
-// A slot with no code, or whose ad never appears (blocked or unfilled), takes no space.
-document.querySelectorAll(".ad").forEach(slot=>{
-  const code=slot.querySelector("template"),mq=matchMedia(slot.dataset.media);let done=false;
-  function load(){
-    if(done||!mq.matches||!code.content.querySelector("script"))return;
-    done=true;
-    const f=document.createElement("iframe");
-    f.title="Advertisement";f.width=slot.dataset.w;f.height=slot.dataset.h;f.scrolling="no";f.setAttribute("frameborder","0");
-    f.srcdoc='<body style="margin:0;background:transparent">'+code.innerHTML+'</body>';
-    slot.appendChild(f);
-    setTimeout(()=>{if(!f.contentDocument?.querySelector("iframe,img"))f.remove()},8000);
+  // Each ad runs in its own iframe, so every atOptions stays separate.
+  // Only slots that fit the current screen are loaded, once.
+  const IS_CRAWLER = /Googlebot|Google-InspectionTool|Bingbot|Slurp|DuckDuckBot|YandexBot/i.test(navigator.userAgent);
+  function showAdWall() {
+    if (!navigator.onLine || IS_CRAWLER) return; // offline or search crawler
+    document.getElementById('adWall').classList.add('show');
+    document.getElementById('app').inert = true;
+    document.documentElement.style.overflow = 'hidden';
+    document.querySelector('#adWall button').focus();
   }
-  mq.addEventListener("change",load);load();
-});
+  window.adFailed = showAdWall; // called when an ad script cannot load
+
+  function loadAd(slot) {
+    const { key, w, h, media } = slot.dataset;
+    if (slot.firstChild || !matchMedia(media).matches) return;
+    const frame = document.createElement('iframe');
+    frame.title = 'Advertisement';
+    frame.width = w; frame.height = h;
+    frame.setAttribute('frameborder', '0');
+    frame.setAttribute('scrolling', 'no');
+    frame.srcdoc = `<body style="margin:0"><script>atOptions={'key':'${key}','format':'iframe','height':${h},'width':${w},'params':{}};<\/script>`
+      + `<script data-cfasync="false" src="https://bauval.org/22/${key}" onerror="parent.adFailed()"><\/script></body>`;
+    slot.appendChild(frame);
+  }
+  const slots = document.querySelectorAll('.ad-slot');
+  const loadAds = () => slots.forEach(loadAd);
+  ['(min-width: 768px)', '(min-width: 1340px)'].forEach(q => matchMedia(q).addEventListener('change', loadAds));
+  loadAds();
+
+  // Second check: blockers that hide ad elements instead of blocking the script
+  window.addEventListener('load', () => {
+    const bait = document.createElement('div');
+    bait.className = 'adsbox ad-banner adsbygoogle';
+    bait.style.cssText = 'position:absolute;left:-999px;width:10px;height:10px';
+    document.body.appendChild(bait);
+    setTimeout(() => {
+      const hidden = el => { const c = getComputedStyle(el); return c.display === 'none' || c.visibility === 'hidden'; };
+      const slotHidden = [...slots].some(el => matchMedia(el.dataset.media).matches && hidden(el));
+      if (hidden(bait) || slotHidden) showAdWall();
+      bait.remove();
+    }, 2000);
+  });
 </script>
+<script>
+  // Preferences only (not quantity or prices). Unique key: all three tools share one domain.
+  const PREFS_KEY = 'harb11.crafting.prefs';
+  const snapshot = () => ({
+    st: { ...st }, cities: { ...cities },
+    server: $('server').value, fee: $('fee').value, jtier: $('jtier').value,
+    cat: $('cat').value, sub: $('sub').value, item: group().items[$('item').selectedIndex].n
+  });
+  const DEFAULTS = snapshot(); // taken before anything is restored
+
+  function savePrefs() {
+    try { localStorage.setItem(PREFS_KEY, JSON.stringify(snapshot())); } catch (e) { /* storage blocked */ }
+  }
+  function applyPrefs(p) {
+    if (!data[p.cat]?.[p.sub]) p = { ...p, cat: DEFAULTS.cat, sub: DEFAULTS.sub, item: DEFAULTS.item };
+    $('cat').value = p.cat;
+    fill($('sub'), Object.keys(data[p.cat]));
+    $('sub').value = p.sub;
+    fill($('item'), group().items.map(x => x.n));
+    $('item').selectedIndex = Math.max(0, group().items.findIndex(x => x.n === p.item));
+    Object.assign(st, p.st);
+    Object.keys(cities).forEach(k => delete cities[k]);
+    Object.assign(cities, p.cities);
+    $('server').value = p.server;
+    $('fee').value = p.fee;
+    $('jtier').value = p.jtier;
+    resetFocus = true;
+    draw();
+  }
+  function resetSettings() { applyPrefs(DEFAULTS); scheduleSync(); }
+
+  function shareTool() {
+    const url = location.origin + location.pathname, btn = $('shareBtn');
+    const done = () => { btn.textContent = '✅ Link Copied!'; setTimeout(() => btn.textContent = '🔗 Share Tool', 1500); };
+    const manual = () => prompt('Copy this link:', url);
+    navigator.clipboard ? navigator.clipboard.writeText(url).then(done, manual) : manual();
+  }
+
+  // prices sync on page load (DOMContentLoaded), after this restore
+  try {
+    const saved = JSON.parse(localStorage.getItem(PREFS_KEY));
+    if (saved) applyPrefs({ ...DEFAULTS, ...saved });
+  } catch (e) {}
+  // these run after the buttons' own handlers, so the new values get saved
+  const wrap = document.querySelector('.wrap');
+  ['click', 'input', 'change', 'keydown'].forEach(type => wrap.addEventListener(type, savePrefs));
+</script>
+<script data-cfasync="false" src="https://bauval.org/14/f7c232f977a65376d008a1d44b59db50" onerror="adFailed()"></script>
 </body>
 </html>
